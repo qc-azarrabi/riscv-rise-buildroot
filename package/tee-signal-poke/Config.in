@@ -1,0 +1,11 @@
+config BR2_PACKAGE_TEE_SIGNAL_POKE
+	bool "tee-signal-poke"
+	depends on BR2_PACKAGE_OPTEE_CLIENT
+	help
+	  On-demand tool to fire the OP-TEE -> REE async-notification
+	  doorbell. Invokes the tee_signal_poke pseudo TA, which calls
+	  notif_send_async() so OpenSBI raises the RPMI System MSI. Used
+	  to exercise the live async-notif MSI path from the shell.
+
+comment "tee-signal-poke needs optee-client"
+	depends on !BR2_PACKAGE_OPTEE_CLIENT
